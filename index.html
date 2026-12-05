@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-nVGDkDQRbWcOMEG9088I7W51utKGVY+TId8DTvI+7sU=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-JIjMa41jlL10l02c41UVukyi/N9IeVLqhM1rNrYNbYM=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -472,6 +472,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dz-ph img{position:absolute;bottom:0;width:44%;aspect-ratio:4/5;object-fit:cover;border-radius:90px 90px 12px 12px;border:2px solid #c98f6a;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .dz-ph .dz0{left:0;transform:rotate(-6deg);z-index:1}.dz-ph .dz2{right:0;transform:rotate(6deg);z-index:1}.dz-ph .dz1{left:28%;width:46%;bottom:8%;z-index:2}
 .bn-dez .bn-sub i{color:#efc9a8}
+.bn-nat2,.bn-kit{overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 45%,#8a153f 0,rgba(138,21,63,0) 58%),radial-gradient(ellipse at 0 100%,#5a0f2c 0,rgba(90,15,44,0) 55%),linear-gradient(135deg,#3b0a21 0,#16030d 100%)}
+.bn-nat2::before,.bn-kit::before{content:"";position:absolute;inset:10px;border:1px solid rgba(227,184,148,.45);border-radius:14px;pointer-events:none}
+.bn-nat2 .bn-sub i,.bn-kit .bn-sub i{color:#efc9a8}
+.dz-seal{position:absolute;z-index:3;top:-4%;left:-3%;width:36%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#f8dfbd,#c98f6a);color:#3a0820;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.45);transform:rotate(-10deg);border:2px dashed rgba(58,8,32,.35);outline:3px solid #e9c49c;outline-offset:-9px}
+.dz-seal b{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-size:clamp(.95rem,4.6vw,1.9rem);font-weight:700;white-space:nowrap}
+.bn-nat2 .bn-t2{font-size:clamp(1.7rem,8.4vw,3.8rem)}
+.dz-seal small{font-size:clamp(.5rem,2.2vw,.7rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
 .bn-bf .bn-art svg{max-width:300px}
 .bn-bf .bn-tag{right:-40px;top:48%}
 .bf-h{display:flex;flex-direction:column;gap:2px;line-height:1}
@@ -1110,6 +1117,11 @@ document.getElementById("sizes").addEventListener("click", function(e){
 });
 
 /* tema Black Friday */
+/* promoções automáticas da sacola (dezembro/2026)
+   Natal 07 a 24/12: levando 2 peças ou mais, 10% em todas.
+   Kit Calcinha da Sorte 26 a 31/12: fio dental (id 38) 4 por R$ 50; fio duplo (id 39) 3 por R$ 50. */
+var PROMO_NATAL = {de:"2026-12-07", ate:"2026-12-24", min:2, pct:10};
+var PROMO_KIT = {de:"2026-12-26", ate:"2026-12-31", kits:[{id:38, qtd:4, valor:50, nome:"fio dental"}, {id:39, qtd:3, valor:50, nome:"fio duplo"}]};
 var BF_ON = CONFIG.blackFriday !== false && (!CONFIG.blackFridayAte || hoje() <= CONFIG.blackFridayAte);
 if(BF_ON){
   var bfe = ["discreto", "elegante", "vinho"].indexOf(CONFIG.bfEstilo) !== -1 ? CONFIG.bfEstilo : "classico";
@@ -1312,6 +1324,8 @@ function roletaCupons(){
     + '<path d="M0 246c60-10 110 8 160-2s100-18 140-10" fill="none" stroke="url(#gG)" stroke-width="3.5" stroke-linecap="round"/></svg>';
   if(BF_ON && pc) S.push({k: "bf", img: 1, sub: "Beleza, conforto e bem-estar com <i>até " + pc + "% de desconto!</i>", cta: "Garanta já o seu", act: "catalogo"});
   else if(NATAL_ON) S.push({k: "natal", art: ART.gift, t1: "Feliz", t2: "Natal", sub: "Presentes cheios de carinho. <i>Gire a roleta e ganhe um presente!</i>", cta: "Girar a roleta", act: "roleta"});
+  else if(hoje() >= PROMO_NATAL.de && hoje() <= PROMO_NATAL.ate) S.push({k: "nat2", art: '<div class="dz-ph">' + ["img/p26-0-s.webp","img/p40-0-s.webp","img/p44-1-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '<span class="dz-seal" aria-hidden="true"><b>10%</b><small>off</small></span></div>', t1: "Leve 2,", t2: "ganhe 10%", sub: "Em todas as peças, até 24/12. <i>O desconto já entra na sacola.</i>", cta: "Aproveitar", act: "catalogo"});
+  else if(hoje() >= PROMO_KIT.de && hoje() <= PROMO_KIT.ate) S.push({k: "kit", art: '<div class="dz-ph">' + ["img/p38-0-s.webp","img/p39-4-s.webp","img/p38-2-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '<span class="dz-seal" aria-hidden="true"><b>R$ 50</b><small>o kit</small></span></div>', t1: "Calcinha", t2: "da sorte", sub: "Fio dental 4 por R$ 50 e fio duplo 3 por R$ 50. <i>Até 31/12.</i>", cta: "Montar kit", act: "catalogo"});
   else if(hoje() >= "2026-12-01" && hoje() <= "2026-12-31") S.push({k: "dez", art: '<div class="dz-ph">' + ["img/p40-0-s.webp","img/p44-0-s.webp","img/p21-0-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '</div>', t1: "Mimos de", t2: "dezembro", sub: "Lingerie, pijamas e camisolas para presentear quem você ama. <i>Ou você mesma.</i>", cta: "Ver peças", act: "catalogo"});
   else S.push({k: "novo", art: ART.gift, t1: "Novidades", sub: "Confira as peças que acabaram de chegar.", cta: "Ver novidades", act: "catalogo"});
   S.push({k: "parc", art: ART.card, t1: "Parcele em", t2: "até 3x", sub: "sem juros no cartão de crédito.", cta: "Ver peças", act: "catalogo"});
@@ -1421,11 +1435,6 @@ function bagTotal(){
   return Math.round(t * 100) / 100;
 }
 function hoje(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-/* promoções automáticas da sacola (dezembro/2026)
-   Natal 07 a 24/12: levando 2 peças ou mais, 10% em todas.
-   Kit Calcinha da Sorte 26 a 31/12: fio dental (id 38) 4 por R$ 50; fio duplo (id 39) 3 por R$ 50. */
-var PROMO_NATAL = {de:"2026-12-07", ate:"2026-12-24", min:2, pct:10};
-var PROMO_KIT = {de:"2026-12-26", ate:"2026-12-31", kits:[{id:38, qtd:4, valor:50, nome:"fio dental"}, {id:39, qtd:3, valor:50, nome:"fio duplo"}]};
 function promoCalc(t){
   var d = hoje(), r = {desc: 0, nome: "", dica: ""};
   if(t === null) return r;
