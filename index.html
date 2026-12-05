@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-WdAfXrkXZ6XjOAOOuONeEL6fkv3gpiJAsmilFb0sClQ=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-uuLy00e4uQiNZLFVvTUX8jP1ljFWufyus6aNg3vyECw=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -725,6 +725,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <p class="cupom-m" id="cupomMsg" role="status" aria-live="polite"></p>
       </div>
       <div class="lin" id="linSub" hidden><span>Subtotal</span><span id="linSubV"></span></div>
+      <div class="lin" id="linPromo" hidden><span id="linPromoN"></span><span id="linPromoV"></span></div>
       <div class="lin" id="linDesc" hidden><span>Cupom <b id="linCod"></b></span><span id="linDescV"></span></div>
       <div class="tot" id="bagTot"><span>Total</span><span id="bagTotV"></span></div>
       <p class="parcb" id="parcB" hidden></p>
@@ -1420,6 +1421,32 @@ function bagTotal(){
   return Math.round(t * 100) / 100;
 }
 function hoje(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+/* promoções automáticas da sacola (dezembro/2026)
+   Natal 07 a 24/12: levando 2 peças ou mais, 10% em todas.
+   Kit Calcinha da Sorte 26 a 31/12: fio dental (id 38) 4 por R$ 50; fio duplo (id 39) 3 por R$ 50. */
+var PROMO_NATAL = {de:"2026-12-07", ate:"2026-12-24", min:2, pct:10};
+var PROMO_KIT = {de:"2026-12-26", ate:"2026-12-31", kits:[{id:38, qtd:4, valor:50, nome:"fio dental"}, {id:39, qtd:3, valor:50, nome:"fio duplo"}]};
+function promoCalc(t){
+  var d = hoje(), r = {desc: 0, nome: "", dica: ""};
+  if(t === null) return r;
+  if(d >= PROMO_NATAL.de && d <= PROMO_NATAL.ate){
+    if(bagUnits() >= PROMO_NATAL.min){ r.desc = Math.round(t * PROMO_NATAL.pct) / 100; r.nome = "Promoção de Natal (" + PROMO_NATAL.pct + "% OFF)"; }
+    else r.dica = "Promoção de Natal: leve 2 peças ou mais e ganhe " + PROMO_NATAL.pct + "% OFF em todas.";
+  } else if(d >= PROMO_KIT.de && d <= PROMO_KIT.ate){
+    var nomes = [], dicas = [];
+    PROMO_KIT.kits.forEach(function(k){
+      var p = byId(k.id), q = 0, soma = 0, un = [];
+      bag.forEach(function(it){ if(it.id === k.id){ var n = precoAtual(p, it.cor); for(var j = 0; j < it.qtd; j++) un.push(n); } });
+      q = un.length; var g = Math.floor(q / k.qtd);
+      if(g > 0){ for(var j = 0; j < g * k.qtd; j++) soma += un[j]; var dd = Math.round((soma - g * k.valor) * 100) / 100; if(dd > 0){ r.desc += dd; nomes.push(g + " kit" + (g > 1 ? "s" : "") + " " + k.nome); } }
+      if(q % k.qtd) var fx = k.qtd - q % k.qtd; dicas.push((fx > 1 ? "faltam " : "falta ") + fx + " " + k.nome + " para fechar o kit " + k.qtd + " por " + reais(k.valor));
+    });
+    r.desc = Math.round(r.desc * 100) / 100;
+    if(r.desc > 0) r.nome = "Kit Calcinha da Sorte (" + nomes.join(" + ") + ")";
+    r.dica = dicas.length ? "Kit Calcinha da Sorte: " + dicas.join("; ") + "." : (r.desc > 0 ? "" : "Kit Calcinha da Sorte: fio dental 4 por R$ 50 e fio duplo 3 por R$ 50.");
+  }
+  return r;
+}
 /* cupom: ok = vale desconto agora; pend = código registrado, conferido no atendimento (quando a lista cupons está vazia) */
 function cupomCalc(code, sub){
   if(!code) return {ok: false, pend: false, desc: 0, msg: ""};
@@ -1444,13 +1471,14 @@ function bagMsg(){
     var val = p.preco ? (it.qtd > 1 && n !== null ? it.qtd + " un. x " + precoTxt(p, it.cor) + " = " + reais(n * it.qtd) : precoTxt(p, it.cor)) : "";
     l.push((i + 1) + ") " + p.nome + (p.ref ? " (ref. " + p.ref + ")" : "") + " | cor: " + it.cor + (it.tam ? " | tamanho: " + it.tam : "") + (val ? " | " + val : "") + (it.qtd > 1 && !val ? " | qtd: " + it.qtd : ""));
   });
-  var t = bagTotal();
+  var t = bagTotal(), pr = promoCalc(t);
+  if(t !== null && pr.desc > 0){ l.push("", "Subtotal: " + reais(t), pr.nome + ": -" + reais(pr.desc)); t = Math.round((t - pr.desc) * 100) / 100; }
   if(t !== null){
     var cc = cupomCalc(cupomAtivo, t);
     if(cc.ok && cc.desc > 0){ l.push("", "Subtotal: " + reais(t), "Cupom " + cupomAtivo + ": -" + reais(cc.desc), "Total: " + reais(t - cc.desc)); }
     else { l.push("", "Total: " + reais(t)); if(cc.pend || cc.ok) l.push("Cupom informado: " + cupomAtivo + (cc.ok ? " (brinde de Natal, a conferir)" : " (a conferir)")); }
   } else if(cupomAtivo){ l.push("", "Cupom informado: " + cupomAtivo + " (a conferir)"); }
-  var tf = bagTotal();
+  var tf = bagTotal(); if(tf !== null) tf = Math.round((tf - promoCalc(tf).desc) * 100) / 100;
   if(CONFIG.freteGratis > 0 && tf !== null){
     var cx = cupomCalc(cupomAtivo, tf);
     if(tf - (cx.ok ? cx.desc : 0) >= CONFIG.freteGratis) l.push("", "Pedido acima de " + reais(CONFIG.freteGratis) + " (frete grátis*, conforme anunciado no site).");
@@ -1478,17 +1506,20 @@ function renderBag(){
   bagList.innerHTML = h;
   document.getElementById("bagEmpty").hidden = n === 0 ? false : true;
   document.getElementById("bagFoot").hidden = n === 0;
-  var t = bagTotal(), cc = cupomCalc(cupomAtivo, t), tot = t === null ? null : t - (cc.ok ? cc.desc : 0);
+  var t0 = bagTotal(), pr = promoCalc(t0), t = t0 === null ? null : Math.round((t0 - pr.desc) * 100) / 100;
+  var cc = cupomCalc(cupomAtivo, t), tot = t === null ? null : t - (cc.ok ? cc.desc : 0);
   document.getElementById("bagTot").hidden = t === null;
-  document.getElementById("linSub").hidden = !(t !== null && cc.ok && cc.desc > 0);
+  document.getElementById("linPromo").hidden = !(pr.desc > 0);
+  if(pr.desc > 0){ document.getElementById("linPromoN").textContent = pr.nome; document.getElementById("linPromoV").textContent = "− " + reais(pr.desc); }
+  document.getElementById("linSub").hidden = !(t !== null && ((cc.ok && cc.desc > 0) || pr.desc > 0));
   document.getElementById("linDesc").hidden = !(t !== null && cc.ok && cc.desc > 0);
   if(t !== null){
-    document.getElementById("linSubV").textContent = reais(t);
+    document.getElementById("linSubV").textContent = reais(t0);
     document.getElementById("linCod").textContent = cupomAtivo;
     document.getElementById("linDescV").textContent = "− " + reais(cc.desc);
     document.getElementById("bagTotV").textContent = reais(tot);
   }
-  var bn = document.getElementById("bfNote"); bn.hidden = !promoPct(); if(promoPct()) bn.textContent = "Black Friday: preços já com desconto.";
+  var bn = document.getElementById("bfNote"), bnt = promoPct() ? "Black Friday: preços já com desconto." : pr.dica; bn.hidden = !bnt; if(bnt) bn.textContent = bnt;
   var fb2 = document.getElementById("freteBag"), fmin = CONFIG.freteGratis || 0;
   fb2.hidden = !(fmin > 0 && t !== null);
   if(fmin > 0 && t !== null){
