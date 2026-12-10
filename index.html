@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-LZOrDzaC/BKLlwgduhbf0NssrO7o1dJTsUpe/lxtKvc=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-LcOo30fOvBbydB7RhyKaxRgR8aadOKEmPrWGwlbg92A=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -924,6 +924,8 @@ function byId(id){
   for(var i = 0; i < PRODUTOS.length; i++){ if(PRODUTOS[i].id === id) return PRODUTOS[i]; }
 }
 var curQ = "", rawQ = "";
+/* listas por link (ex.: usemoniquestore.com.br/#vermelhos) */
+var LISTAS = {vermelhos:{nome:"conjuntos vermelhos", ids:[16,26,4,24], cor:"Rubi"}}, curLista = null;
 function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function casa(p){
   if(!curQ) return true;
@@ -967,9 +969,10 @@ function render(cat){
     if(!naCat(p, cat)) return;
     if(curTam && tamKey(p) !== curTam && !(p.unico && !tamKey(p)) && !(p.corTam && tamsDe(p, "").indexOf(curTam) !== -1)) return;
     if(!casa(p)) return;
+    if(curLista && curLista.ids.indexOf(p.id) === -1) return;
     lista.push(p);
   });
-  var total = lista.length, g = document.getElementById("grid"), fileiras = cat === "todos" && !curQ && total > 0;
+  var total = lista.length, g = document.getElementById("grid"), fileiras = cat === "todos" && !curQ && !curLista && total > 0;
   g.classList.toggle("rowsm", fileiras);
   if(fileiras){
     g.innerHTML = SECOES.map(function(sc){
@@ -985,8 +988,9 @@ function render(cat){
   } else {
     g.innerHTML = lista.map(cardHtml).join("") || '<p class="none">Nenhuma peça encontrada. Tente outra palavra, tamanho ou categoria.</p>';
   }
-  document.getElementById("count").textContent = total + (total === 1 ? " peça" : " peças") + (curTam ? " no tamanho " + curTam : "") + (rawQ ? " para “" + rawQ + "”" : "") + (fileiras ? " · deslize para o lado para ver mais" : "");
-  document.getElementById("limpar").hidden = !(curTam || curQ || curCat !== "todos");
+  document.getElementById("count").textContent = total + (total === 1 ? " peça" : " peças") + (curTam ? " no tamanho " + curTam : "") + (rawQ ? " para “" + rawQ + "”" : "") + (curLista ? " · " + curLista.nome : "") + (fileiras ? " · deslize para o lado para ver mais" : "");
+  document.getElementById("limpar").hidden = !(curTam || curQ || curLista || curCat !== "todos");
+  if(curLista && curLista.cor) g.querySelectorAll(".selCor").forEach(function(sl){ if(sl.value !== curLista.cor && [].some.call(sl.options, function(o){ return o.value === curLista.cor; })){ sl.value = curLista.cor; sl.dispatchEvent(new Event("change", {bubbles: true})); } });
   watchVids();
 }
 function filArrows(){
@@ -1140,6 +1144,7 @@ function toggleMenu(open){
   burger.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu");
 }
 function setCat(cat){
+  curLista = null;
   document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", t.getAttribute("data-cat") === cat ? "true" : "false"); });
   document.querySelectorAll(".menu a[data-cat]").forEach(function(a){
     if(a.getAttribute("data-cat") === cat) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
@@ -1423,7 +1428,7 @@ function aplicaBusca(){ rawQ = qIn.value.replace(/\s+/g, " ").trim(); curQ = nor
 qIn.addEventListener("input", function(){ qClr.hidden = !qIn.value; clearTimeout(qT); qT = setTimeout(aplicaBusca, 150); });
 qIn.addEventListener("keydown", function(e){ if(e.key === "Escape" && qIn.value){ qIn.value = ""; aplicaBusca(); } if(e.key === "Enter"){ e.preventDefault(); clearTimeout(qT); aplicaBusca(); qIn.blur(); } });
 qClr.addEventListener("click", function(){ qIn.value = ""; aplicaBusca(); qIn.focus(); });
-document.getElementById("limpar").addEventListener("click", function(){ qIn.value = ""; curTam = ""; rawQ = ""; curQ = ""; qClr.hidden = true; setCat("todos"); });
+document.getElementById("limpar").addEventListener("click", function(){ curLista = null; qIn.value = ""; curTam = ""; rawQ = ""; curQ = ""; qClr.hidden = true; setCat("todos"); });
 
 /* sacola */
 var bagEl = document.getElementById("bag"), bagList = document.getElementById("bagList"), bagBtn = document.getElementById("bagBtn");
@@ -1708,6 +1713,11 @@ setCat("todos");
 var CAT_LINK = ["calcinhas", "camisolas", "pijamas", "masculino", "fitness", "lingerie"];
 function goToPiece(){
   var hc = location.hash.slice(1).toLowerCase();
+  if(LISTAS[hc]){
+    curTam = ""; setCat("todos"); curLista = LISTAS[hc]; render("todos");
+    var cl = document.getElementById("catalogo"); if(cl) cl.scrollIntoView({block: "start"});
+    return;
+  }
   if(CAT_LINK.indexOf(hc) !== -1){
     curTam = ""; setCat(hc);
     var cg = document.getElementById("catalogo"); if(cg) cg.scrollIntoView({block: "start"});
