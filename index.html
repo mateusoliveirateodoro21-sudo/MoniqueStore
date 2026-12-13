@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-LcOo30fOvBbydB7RhyKaxRgR8aadOKEmPrWGwlbg92A=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-bZt3pZhL6STjgHLPjqn+3YxvxsZ2kAtaE2cC6NE5CUM=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -846,7 +846,18 @@ var PRODUTOS = [
 var NOMES = { fitness:"Fitness", lingerie:"Lingerie", masculino:"Masculino", pijamas:"Pijamas" };
 var ICONES = { fitness:"🏋️", lingerie:"🎀", masculino:"🩲", pijamas:"🌙" };
 
+/* vendedoras: link usemoniquestore.com.br/?v=Nome marca a indicação por 30 dias neste aparelho */
+var VEND = (function(){
+  try{
+    var q = new URLSearchParams(location.search).get("v");
+    if(q){ q = q.replace(/[^A-Za-zÀ-ÿ0-9 ._-]/g, "").trim().slice(0, 30); if(q){ localStorage.setItem("vend", JSON.stringify({n: q, t: Date.now()})); return q; } }
+    var s = JSON.parse(localStorage.getItem("vend") || "null");
+    if(s && s.n && Date.now() - s.t < 30 * 864e5) return s.n;
+  }catch(e){}
+  return "";
+})();
 function waLink(texto){
+  if(VEND) texto += "\n\nIndicação da vendedora: " + VEND;
   return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
 }
 function esc(s){
