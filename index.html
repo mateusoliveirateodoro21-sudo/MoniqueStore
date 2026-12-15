@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-bZt3pZhL6STjgHLPjqn+3YxvxsZ2kAtaE2cC6NE5CUM=' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-n6Rgn0Hk7LlGj6bUs74ZchUwHiewxwEwELJjvaKVWjo=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -13,6 +13,21 @@
 
   gtag('config', 'G-2LC7Z88XGG');
 </script>
+<!-- Meta Pixel Code (só envia dados depois que a pessoa aceita os cookies) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent', 'revoke');
+fbq('init', '1213370787781886');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Monique Store | Catálogo Fitness e Lingerie</title>
@@ -695,13 +710,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <ul>
 <li><b>Dados do pedido:</b> quando você nos chama no WhatsApp, recebemos as informações que você mandar, como nome, telefone, peças escolhidas e, se for o caso, o endereço para entrega. Usamos só para atender o seu pedido, combinar pagamento e entrega e dar suporte depois da compra, incluindo trocas.</li>
 <li><b>Sacola de compras:</b> as peças que você coloca na sacola ficam guardadas no seu aparelho, no navegador. Elas só chegam até nós quando você toca em “Enviar pedido pelo WhatsApp”.</li>
-<li><b>Estatísticas de uso:</b> se você aceitar, usamos o Google Analytics para entender quais peças e páginas mais interessam (por exemplo, cliques nos botões, tipo de aparelho e cidade aproximada). Não usamos isso para identificar você pelo nome.</li>
+<li><b>Estatísticas e anúncios:</b> se você aceitar, usamos o Google Analytics e o Pixel da Meta (Facebook e Instagram) para entender quais peças e páginas mais interessam (por exemplo, cliques nos botões, tipo de aparelho e cidade aproximada) e para medir e mostrar nossos anúncios a quem já visitou o site. Não usamos isso para identificar você pelo nome.</li>
 <li><b>Fontes do Google:</b> o site carrega fontes dos servidores do Google, que podem receber o endereço IP do seu aparelho.</li>
 </ul>
 <h3>Cookies</h3>
-<p>Os cookies de estatística só são ativados depois que você aceitar o aviso que aparece na primeira visita. Você pode recusar e continuar usando o site normalmente, e pode mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé.</p>
+<p>Os cookies de estatística e de anúncios só são ativados depois que você aceitar o aviso que aparece na primeira visita. Você pode recusar e continuar usando o site normalmente, e pode mudar a escolha a qualquer momento em “Preferências de cookies”, no rodapé.</p>
 <h3>Com quem compartilhamos</h3>
-<p>Não vendemos os seus dados. Eles podem passar por serviços de que precisamos para funcionar, como o WhatsApp e o Google (estatísticas), e por empresas de entrega ou meios de pagamento, quando necessário para concluir a sua compra. Esses serviços têm políticas de privacidade próprias.</p>
+<p>Não vendemos os seus dados. Eles podem passar por serviços de que precisamos para funcionar, como o WhatsApp, o Google (estatísticas) e a Meta (anúncios no Facebook e no Instagram), e por empresas de entrega ou meios de pagamento, quando necessário para concluir a sua compra. Esses serviços têm políticas de privacidade próprias.</p>
 <h3>Por quanto tempo guardamos</h3>
 <p>Guardamos os dados do pedido pelo tempo necessário para atender você, cumprir garantias e obrigações legais e fiscais. Depois disso, eles são apagados ou deixados sem identificação.</p>
 <h3>Seus direitos</h3>
@@ -735,7 +750,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div></footer>
 
 <div class="cookie" id="cookie" role="dialog" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies de estatística (Google Analytics) para entender como o site é usado e melhorar o catálogo. Você pode recusar e usar o site normalmente. <a class="acc-link" href="#privacidade">Política de privacidade</a></p>
+  <p>Usamos cookies de estatística (Google Analytics) e de anúncios (Pixel da Meta) para entender como o site é usado, melhorar o catálogo e medir nossos anúncios. Você pode recusar e usar o site normalmente. <a class="acc-link" href="#privacidade">Política de privacidade</a></p>
   <div class="cbtns"><button type="button" class="cb-no" id="cookieNo">Recusar</button><button type="button" class="cb-yes" id="cookieYes">Aceitar</button></div>
 </div>
 <div class="bag" id="bag" hidden>
@@ -871,7 +886,14 @@ var TAMANHOS = {
 };
 var IG_URL = "https://www.instagram.com/" + CONFIG.instagram.replace("@", "") + "/";
 
-function track(nome, dados){ if(window.gtag) window.gtag("event", nome, dados); }
+function track(nome, dados){
+  if(window.gtag) window.gtag("event", nome, dados);
+  /* Meta Pixel: eventos padrão para medir os anúncios */
+  if(window.fbq){
+    var M = {whatsapp_click: "Contact", pedido_sacola: "Contact", add_to_bag: "AddToCart", ver_peca: "ViewContent"};
+    if(M[nome]) window.fbq("track", M[nome], {content_name: (dados && dados.peca) || "", content_category: (dados && dados.categoria) || "", currency: "BRL"});
+  }
+}
 if(CONFIG.analyticsId){
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ window.dataLayer.push(arguments); };
@@ -1035,7 +1057,7 @@ grid.addEventListener("click", function(e){
     return;
   }
   var ph = e.target.closest(".ph");
-  if(ph) openLb(byId(+ph.closest(".card").getAttribute("data-id")), ph);
+  if(ph){ var pp = byId(+ph.closest(".card").getAttribute("data-id")); track("ver_peca", {peca: pp.nome, categoria: pp.cat}); openLb(pp, ph); }
 });
 grid.addEventListener("keydown", function(e){
   if((e.key === "Enter" || e.key === " ") && e.target.classList.contains("ph")){ e.preventDefault(); e.target.click(); }
@@ -1691,7 +1713,7 @@ document.addEventListener("keydown", function(e){
 var CK = "mq_cookies", ckEl = document.getElementById("cookie");
 function ckGet(){ try{ return localStorage.getItem(CK); }catch(err){ return null; } }
 function ckSet(v){ try{ localStorage.setItem(CK, v); }catch(err){} }
-function ckApply(v){ if(window.gtag) window.gtag("consent", "update", {analytics_storage: v === "sim" ? "granted" : "denied"}); }
+function ckApply(v){ if(window.gtag) window.gtag("consent", "update", {analytics_storage: v === "sim" ? "granted" : "denied"}); if(window.fbq) window.fbq("consent", v === "sim" ? "grant" : "revoke"); }
 (function(){ var v = ckGet(); if(v === "sim" || v === "nao") ckApply(v); else ckEl.hidden = false; })();
 document.getElementById("cookieYes").addEventListener("click", function(){ ckSet("sim"); ckApply("sim"); ckEl.hidden = true; });
 document.getElementById("cookieNo").addEventListener("click", function(){ ckSet("nao"); ckApply("nao"); ckEl.hidden = true; });
