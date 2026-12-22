@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-sfRoonbg1bMa+zHVOl1fkud99qbkRfiVqrWpm8FabjE=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-owyfa02VzNazyWNpBTVWABxCrsfZWhX5ebHJ9rLSk44=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -75,7 +75,7 @@ fbq('track', 'PageView');
   --bg:#1a0912; --surface:#2a1320; --text:#f6ede0; --muted:#c2aeb6;
   --accent:#e8dcc0; --accent-text:#3a0820; --border:#4a2535; --wa:#2bc26a; --wa-text:#06210f;
 }
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(var(--topo,150px) + 12px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -680,6 +680,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .filtros .tabs{justify-content:center;max-width:100%}
 .filtros .sizes{justify-content:center;align-items:center}
 }
+.cat-c[aria-pressed="true"]{color:var(--accent)}
+.cat-c[aria-pressed="true"] .cat-i{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.cats-t{padding:4px 4px 10px}
+.hsearch{padding-bottom:12px}
+.limpar{min-height:40px}
+.toast{top:calc(env(safe-area-inset-top,0px) + 68px);bottom:auto;width:max-content}
+.pdp-add{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.pdp-btns .btn svg{flex:none}
+.pdp-op.falta{animation:falta .45s 2;border-radius:8px}
+@keyframes falta{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}}
+@media (max-width:859px){.pdp-btns .lg{display:none}.pdp-btns .btn,.pdp-add{font-size:1rem}}
+@media (max-width:520px){.fil-t{margin:0 -10px;padding:2px 10px 12px;scroll-padding:0 10px}.pdp-mais .fil-t{margin:0 -12px;padding:2px 12px 12px;scroll-padding:0 12px}.ord span{display:none}.viewbar{flex-wrap:nowrap}}
+@media (max-width:370px){header .logolink{gap:7px}header .logo{height:40px}header .wordmark{font-size:.86rem;letter-spacing:.08em}header .wmsub{letter-spacing:.04em;font-size:.55rem}header .top{gap:6px;padding:8px 10px}}
+.viewbar .count{text-align:left}
+.acc>summary{gap:12px}
+@media (max-width:520px){.acc>summary{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -739,14 +755,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="wrap" id="catalogo">
     <div class="filtros">
 
-      <div class="tabs" role="group" aria-label="Filtrar por categoria">
-      <button class="tab" data-cat="fitness" aria-pressed="false">Fitness</button>
-      <button class="tab" data-cat="lingerie" aria-pressed="false">Lingerie</button>
-      <button class="tab" data-cat="calcinhas" aria-pressed="false">Calcinhas</button>
-      <button class="tab" data-cat="camisolas" aria-pressed="false">Camisolas</button>
-      <button class="tab" data-cat="pijamas" aria-pressed="false">Pijamas</button>
-      <button class="tab" data-cat="masculino" aria-pressed="false">Masculino</button>
-    </div>
       <div class="sizes" id="sizes" role="group" aria-label="Filtrar por tamanho"></div>
       <button type="button" class="limpar" id="limpar" hidden>Limpar filtros</button>
     </div>
@@ -1025,9 +1033,9 @@ if(CONFIG.analyticsId){
 }
 
 function th(u){ return /^img\//.test(u) ? u.replace(/\.webp$/, "-s.webp") : u; }
-function imgsHtml(p){
-  var l = p.imgs || [p.img];
-  var h = '<img src="' + esc(th(l[0])) + '" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">';
+function imgsHtml(p, cor){
+  var l = p.imgs || [p.img], k = cor && p.corImg && p.corImg[cor] !== undefined ? p.corImg[cor] : 0;
+  var h = '<img src="' + esc(th(l[k])) + '" alt="' + esc(p.nome) + '" loading="lazy" decoding="async">';
   if(l.length > 1) h += '<span class="cnt">' + l.length + ' fotos</span>';
   if(p.video) h += '<video class="cvid" data-src="' + esc(p.video) + '" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>';
   return h;
@@ -1089,7 +1097,7 @@ function casa(p){
 function cardHtml(p){
   var n = precoAtual(p), nc = (p.corOpc || [p.cores]).length;
   return '<article class="card mlc' + (p.esgotado ? ' esg' : '') + '" id="peca-' + p.id + '" data-id="' + p.id + '" tabindex="0" role="link" aria-label="Ver detalhes de ' + esc(p.nome) + '">' +
-    '<div class="ph"><span>' + ICONES[p.cat] + '</span>' + imgsHtml(p) + (p.esgotado ? '<span class="soldout">Esgotado</span>' : (p.novo ? '<span class="new">Novidade</span>' : '')) + '</div>' +
+    '<div class="ph"><span>' + ICONES[p.cat] + '</span>' + imgsHtml(p, curLista && curLista.cor) + (p.esgotado ? '<span class="soldout">Esgotado</span>' : (p.novo ? '<span class="new">Novidade</span>' : '')) + '</div>' +
     '<div class="info">' +
     '<h3>' + esc(p.nome) + '</h3>' +
     (p.ref ? '<div class="meta">Ref. ' + esc(p.ref) + '</div>' : '') +
@@ -1137,7 +1145,7 @@ function render(cat){
   } else {
     g.innerHTML = lista.map(cardHtml).join("") || '<p class="none">Nenhuma peça encontrada. Tente outra palavra, tamanho ou categoria.</p>';
   }
-  document.getElementById("count").textContent = total + (total === 1 ? " peça" : " peças") + (curTam ? " no tamanho " + curTam : "") + (rawQ ? " para “" + rawQ + "”" : "") + (curLista ? " · " + curLista.nome : "") + (fileiras ? " · deslize para o lado para ver mais" : "");
+  document.getElementById("count").textContent = total + (total === 1 ? " peça" : " peças") + (cat !== "todos" ? " em " + (SECOES.filter(function(x){ return x[0] === cat; })[0] || [0, cat])[1] : "") + (curTam ? " no tamanho " + curTam : "") + (rawQ ? " para “" + rawQ + "”" : "") + (curLista ? " · " + curLista.nome : "");
   document.getElementById("limpar").hidden = !(curTam || curQ || curLista || curCat !== "todos");
   if(curLista && curLista.cor) g.querySelectorAll(".selCor").forEach(function(sl){ if(sl.value !== curLista.cor && [].some.call(sl.options, function(o){ return o.value === curLista.cor; })){ sl.value = curLista.cor; sl.dispatchEvent(new Event("change", {bubbles: true})); } });
   watchVids();
@@ -1220,6 +1228,7 @@ function lbShow(){
   document.getElementById("lbNext").hidden = lbList.length < 2;
 }
 /* botão Voltar do celular fecha foto/sacola em vez de sair do site */
+function soltaFundo(){ if(lb.hidden && bagEl.hidden && pdp.hidden) document.body.style.overflow = ""; }
 function ovPush(n){ try{ history.pushState({ov: n}, ""); }catch(e){} }
 function ovBack(n){ try{ if(history.state && history.state.ov === n){ history.back(); return true; } }catch(e){} return false; }
 var lbNF = 0;
@@ -1234,7 +1243,7 @@ function openLb(p, from, vid){
 function closeLb(){ if(!ovBack("lb")) hideLb(); }
 function hideLb(){
   if(lb.hidden) return;
-  lb.hidden = true; lbImg.removeAttribute("src"); lbVid.pause(); lbVid.removeAttribute("src"); lbVid.hidden = true; document.body.style.overflow = "";
+  lb.hidden = true; lbImg.removeAttribute("src"); lbVid.pause(); lbVid.removeAttribute("src"); lbVid.hidden = true; soltaFundo();
   if(lbFrom) lbFrom.focus();
 }
 function lbStep(d){
@@ -1258,9 +1267,6 @@ lb.addEventListener("touchend", function(e){
   if(Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1);
 }, {passive:true});
 
-document.querySelectorAll(".tab").forEach(function(b){
-  b.addEventListener("click", function(){ var c = b.getAttribute("data-cat"); setCat(b.getAttribute("aria-pressed") === "true" ? "todos" : c); });
-});
 
 var OLA = waLink("Olá! Vi o catálogo no site e gostaria de atendimento.");
 document.title = CONFIG.loja + " | Catálogo Fitness e Lingerie";
@@ -1279,9 +1285,10 @@ function toggleMenu(open){
   burger.setAttribute("aria-expanded", o ? "true" : "false");
   burger.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu");
 }
+function marcaCat(cat){ document.querySelectorAll(".cat-c").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-c") === cat ? "true" : "false"); }); }
 function setCat(cat){
   curLista = null;
-  document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", t.getAttribute("data-cat") === cat ? "true" : "false"); });
+  marcaCat(cat);
   document.querySelectorAll(".menu a[data-cat]").forEach(function(a){
     if(a.getAttribute("data-cat") === cat) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   });
@@ -1742,10 +1749,10 @@ function addToBag(card){
   var p = byId(+card.getAttribute("data-id"));
   var sc = card.querySelector("select.selCor"), st = card.querySelector("select.selTam");
   var cor = sc ? sc.value : (p.cores || "");
-  if(sc && !cor){ sc.focus(); toast("Escolha a cor antes de adicionar"); return; }
+  if(sc && !cor){ if(card.classList.contains("pdpc")) pdpFalta(card, "cor"); else sc.focus(); toast("Escolha a cor antes de adicionar"); return; }
   if(corEsg(p, cor)){ toast("A cor " + cor + " está esgotada. Consulte a previsão pelo WhatsApp."); return; }
   var tam = fixedTam(p) || (st ? st.value : "");
-  if(st && !tam){ st.focus(); toast("Escolha o tamanho antes de adicionar"); return; }
+  if(st && !tam){ if(card.classList.contains("pdpc")) pdpFalta(card, "tam"); else st.focus(); toast("Escolha o tamanho antes de adicionar"); return; }
   for(var i = 0; i < bag.length; i++){
     if(bag[i].id === p.id && bag[i].cor === cor && bag[i].tam === tam){
       if(bag[i].qtd >= MAXQ){ toast("Quantidade máxima por peça: " + MAXQ); return; }
@@ -1765,7 +1772,7 @@ function openBag(){
 function closeBag(){ if(!ovBack("bag")) hideBag(); }
 function hideBag(){
   if(bagEl.hidden) return;
-  bagEl.hidden = true; document.body.style.overflow = "";
+  bagEl.hidden = true; soltaFundo();
   if(bagFrom && bagFrom.focus) bagFrom.focus();
 }
 window.addEventListener("popstate", function(){ if(!lb.hidden) hideLb(); if(!bagEl.hidden) hideBag(); });
@@ -1861,7 +1868,10 @@ function pdpHtml(p){
   if(!cor && curLista && curLista.cor && cl.indexOf(curLista.cor) !== -1) cor = curLista.cor;
   var fx = fixedTam(p), ts = fx ? [fx] : tamsDe(p, cor), tam = fx || (ts.length === 1 ? ts[0] : "");
   var im = p.imgs || [p.img], i0 = (cor && p.corImg && p.corImg[cor] !== undefined) ? p.corImg[cor] : 0;
-  var n = precoAtual(p, cor), sim = PRODUTOS.filter(function(q){ return q.id !== p.id && secaoDe(q) === secaoDe(p) && !q.esgotado; }).slice(0, 10);
+  var n = precoAtual(p, cor), sim = PRODUTOS.filter(function(q){ return q.id !== p.id && secaoDe(q) === secaoDe(p) && !q.esgotado; });
+  if(sim.length < 4) sim = sim.concat(PRODUTOS.filter(function(q){ return q.id !== p.id && !q.esgotado && sim.indexOf(q) === -1 && (q.cat === p.cat || sim.length < 1); }));
+  sim = sim.slice(0, 10);
+  var simT = sim.every(function(q){ return secaoDe(q) === secaoDe(p); });
   return '<article class="card pdpc" data-id="' + p.id + '">' +
     '<div class="pdp-g"><div class="pdp-gt" id="pdpG">' + im.map(function(u, k){ return '<button type="button" class="pdp-i" data-i="' + k + '" aria-label="Ampliar foto ' + (k + 1) + ' de ' + im.length + '"><img src="' + esc(u) + '" alt="' + esc(p.nome) + ' – foto ' + (k + 1) + '"' + (k ? ' loading="lazy"' : '') + '></button>'; }).join("") + '</div>' +
       (im.length > 1 ? '<span class="pdp-gc" id="pdpGc">' + (i0 + 1) + ' / ' + im.length + '</span>' : '') +
@@ -1878,13 +1888,25 @@ function pdpHtml(p){
           (p.cat === "lingerie" ? '<a class="medlink" href="#medidas">Ver tabela de medidas</a>' : '') + '</div>' +
         '<select class="selCor" hidden aria-hidden="true" tabindex="-1">' + (cl.length > 1 ? '<option value=""></option>' : '') + cl.map(function(c){ return '<option' + (c === cor ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join("") + '</select>' +
         '<select class="selTam" hidden aria-hidden="true" tabindex="-1"><option value=""></option>' + ts.map(function(t){ return '<option' + (t === tam ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>') +
-      '<div class="pdp-btns"><a class="btn pdp-buy" target="_blank" rel="noopener noreferrer" href="' + waLink(msgFor(p, tam, cor)) + '">' + WA_ICON + (p.esgotado ? 'Consultar disponibilidade' : 'Comprar pelo WhatsApp') + '</a>' +
-        (p.esgotado ? '' : '<button type="button" class="addbag pdp-add">' + BAG_ICON + 'Adicionar à sacola</button>') + '</div>' +
+      '<div class="pdp-btns"><a class="btn pdp-buy" target="_blank" rel="noopener noreferrer" href="' + waLink(msgFor(p, tam, cor)) + '">' + WA_ICON + '<span class="pdp-bt">' + txtCompra(p.esgotado) + '</span></a>' +
+        (p.esgotado ? '' : '<button type="button" class="addbag pdp-add">' + BAG_ICON + '<span>Adicionar<span class="lg"> à sacola</span></span></button>') + '</div>' +
       '<a class="share pdp-sh" target="_blank" rel="noopener noreferrer" href="' + shareLink(p) + '">' + SHARE_ICON + 'Compartilhar com uma amiga</a>' +
       '<ul class="pdp-ben"><li><b>Compra segura</b> · você fala direto com a loja pelo WhatsApp</li><li><b>Parcele em até 3x sem juros</b> no cartão de crédito</li><li><b>Pague como preferir</b> · PIX, débito ou crédito</li><li><b>Trocas</b> · <a href="#trocas" class="pdp-lk">veja a política de trocas</a></li></ul>' +
-      (p.desc ? '<div class="pdp-sec"><h2>Descrição</h2><p>' + esc(p.desc) + '</p><p class="pdp-tt">' + esc(tamTxt(p)) + '</p></div>' : '') +
+      (p.desc ? '<div class="pdp-sec"><h2>Descrição</h2><p>' + esc(p.desc) + '</p><p class="pdp-tt">' + esc(tamPorCor(p)) + '</p></div>' : '') +
     '</div></article>' +
-    (sim.length ? '<section class="pdp-mais"><h2>Mais peças de ' + esc((SECOES.filter(function(sc){ return sc[0] === secaoDe(p); })[0] || [0, NOMES[p.cat]])[1]) + '</h2><div class="fil-t">' + sim.map(cardHtml).join("") + '</div></section>' : '');
+    (sim.length ? '<section class="pdp-mais"><h2>' + (!simT ? 'Você também pode gostar' : 'Mais peças de ' + esc((SECOES.filter(function(sc){ return sc[0] === secaoDe(p); })[0] || [0, NOMES[p.cat]])[1])) + '</h2><div class="fil-t">' + sim.map(cardHtml).join("") + '</div></section>' : '');
+}
+function txtCompra(esg){ return esg ? "Consultar" : 'Comprar<span class="lg"> pelo WhatsApp</span>'; }
+function tamPorCor(p){
+  if(!p.corTam) return tamTxt(p);
+  var ks = Object.keys(p.corTam);
+  return ks.length === 1 ? "Tamanhos: " + p.corTam[ks[0]].join(", ") : "Tamanhos por cor: " + ks.map(function(c){ return c + " (" + p.corTam[c].join(", ") + ")"; }).join(" · ");
+}
+function pdpFalta(card, k){
+  var g = card.querySelector('.chs[data-k="' + k + '"]'); if(!g) return;
+  var op = g.closest(".pdp-op"); op.scrollIntoView({block: "center", behavior: "smooth"});
+  op.classList.remove("falta"); void op.offsetWidth; op.classList.add("falta");
+  var b = g.querySelector(".ch"); if(b) b.focus({preventScroll: true});
 }
 function pdpSync(card){
   var p = byId(+card.getAttribute("data-id")), sc = card.querySelector("select.selCor"), st = card.querySelector("select.selTam");
@@ -1895,7 +1917,7 @@ function pdpSync(card){
   if(lc) lc.textContent = cor || "escolha";
   if(lt) lt.textContent = tam || (cor || !sc || sc.options.length === 1 ? "escolha" : "escolha a cor primeiro");
   var esg = corEsg(p, cor), bt = card.querySelector(".pdp-buy");
-  if(bt){ bt.lastChild.textContent = (p.esgotado || esg) ? "Consultar disponibilidade" : "Comprar pelo WhatsApp"; bt.href = waLink(msgFor(p, fixedTam(p) || tam, cor)); }
+  if(bt){ bt.querySelector(".pdp-bt").innerHTML = txtCompra(p.esgotado || esg); bt.href = waLink(msgFor(p, fixedTam(p) || tam, cor)); }
   var pr = card.querySelector(".pdp-pr"), n = precoAtual(p, cor);
   if(pr && p.corPromo) pr.innerHTML = priceHtml(p, cor) + (n !== null ? '<div class="ml-parc">em <b>3x ' + reais(n / 3) + ' sem juros</b> no cartão</div>' : '');
 }
@@ -1925,7 +1947,7 @@ function openPdp(p){
 function hidePdp(){
   if(pdp.hidden) return;
   pdp.hidden = true; pdpC.innerHTML = ""; pdpP = null;
-  if(lb.hidden && bagEl.hidden) document.body.style.overflow = "";
+  soltaFundo();
   if(pdpFrom && pdpFrom.focus) try{ pdpFrom.focus({preventScroll: true}); }catch(e){}
 }
 function closePdp(){ if(!ovBack("pdp")) hidePdp(); }
@@ -1974,12 +1996,20 @@ pdpC.addEventListener("keydown", function(e){
 document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !pdp.hidden && lb.hidden && bagEl.hidden) closePdp(); });
 window.addEventListener("popstate", function(){ if(!pdp.hidden && !(history.state && history.state.ov === "pdp") && !(history.state && history.state.ov === "lb")) hidePdp(); });
 
+(function(){
+  var h = document.querySelector("header");
+  function m(){ document.documentElement.style.setProperty("--topo", Math.ceil(h.offsetHeight + (parseFloat(getComputedStyle(h).top) || 0)) + "px"); }
+  m(); window.addEventListener("resize", m); window.addEventListener("load", m);
+  if("ResizeObserver" in window) new ResizeObserver(m).observe(h);
+})();
+
 /* categorias em círculo e ordenação */
 (function(){
   var CATS = [["fitness","Fitness","img/p1-0-s.webp"],["lingerie","Lingerie","img/p45-0-s.webp"],["calcinhas","Calcinhas","img/p39-3-s.webp"],["camisolas","Camisolas","img/p40-0-s.webp"],["pijamas","Pijamas","img/p44-4-s.webp"],["masculino","Masculino","img/p43-0-s.webp"]];
   var t = document.getElementById("catsT");
-  t.innerHTML = CATS.filter(function(c){ return PRODUTOS.some(function(p){ return naCat(p, c[0]); }); }).map(function(c){ return '<button type="button" class="cat-c" data-c="' + c[0] + '"><span class="cat-i"><img src="' + c[2] + '" alt="" loading="lazy"></span><span>' + c[1] + '</span></button>'; }).join("");
-  t.addEventListener("click", function(e){ var b = e.target.closest(".cat-c"); if(!b) return; curTam = ""; setCat(b.getAttribute("data-c")); document.getElementById("catalogo").scrollIntoView({behavior: "smooth", block: "start"}); });
+  t.innerHTML = CATS.filter(function(c){ return PRODUTOS.some(function(p){ return naCat(p, c[0]); }); }).map(function(c){ return '<button type="button" class="cat-c" aria-pressed="false" data-c="' + c[0] + '"><span class="cat-i"><img src="' + c[2] + '" alt="" loading="lazy"></span><span>' + c[1] + '</span></button>'; }).join("");
+  t.addEventListener("click", function(e){ var b = e.target.closest(".cat-c"); if(!b) return; curTam = ""; setCat(b.getAttribute("aria-pressed") === "true" ? "todos" : b.getAttribute("data-c")); document.getElementById("catalogo").scrollIntoView({behavior: "smooth", block: "start"}); });
+  marcaCat(curCat);
   document.getElementById("ord").addEventListener("change", function(){ ORD = this.value; render(curCat); });
 })();
 
