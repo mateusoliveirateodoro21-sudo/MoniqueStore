@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-K06XZEaLOxOLJmesyPLKFlFZygjKNx5NEdTwsnDyo8k=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-hVXXb/nnDSf0Eo9F/UMpE7w+8YV/8l57Ocf+JPQcXDo=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -688,6 +688,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .toast{top:calc(env(safe-area-inset-top,0px) + 68px);bottom:auto;width:max-content}
 .pdp-add{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .pdp-btns .btn svg{flex:none}
+.ch[hidden]{display:none}.ch.off{opacity:.45}.pdp-vt{align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:var(--accent);font:inherit;font-size:.9rem;font-weight:600;text-decoration:underline;cursor:pointer}.pdp-vt[hidden]{display:none}
 .pdp-op.falta{animation:falta .45s 2;border-radius:8px}
 @keyframes falta{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}}
 @media (max-width:859px){.pdp-btns .lg{display:none}.pdp-btns .btn,.pdp-add{font-size:1rem}}
@@ -1862,15 +1863,19 @@ function chipsHtml(k, ls, sel, esgF){
     return '<button type="button" class="ch" data-v="' + esc(v) + '" aria-pressed="' + (v === sel ? 'true' : 'false') + '"' + (es ? ' data-esg="1"' : '') + '>' + esc(v) + (es ? ' <small>esgotada</small>' : '') + '</button>';
   }).join("") + '</div>';
 }
+/* peças em que o tamanho muda conforme a cor: a cliente escolhe o tamanho e vê só as cores que têm */
+function tamPrim(p){ return !!(p.corTam && (p.corOpc || []).length > 1 && !fixedTam(p) && tamsDe(p, "").length > 1); }
 function pdpHtml(p){
   var cl = p.corOpc || [p.cores], cor = cl.length === 1 ? cl[0] : "";
   if(!cor && curLista && curLista.cor && cl.indexOf(curLista.cor) !== -1) cor = curLista.cor;
-  var fx = fixedTam(p), ts = fx ? [fx] : tamsDe(p, cor), tam = fx || (ts.length === 1 ? ts[0] : "");
+  var fx = fixedTam(p), tp = tamPrim(p), ts = fx ? [fx] : tamsDe(p, tp ? "" : cor), tam = fx || (ts.length === 1 ? ts[0] : "");
   var im = p.imgs || [p.img], i0 = (cor && p.corImg && p.corImg[cor] !== undefined) ? p.corImg[cor] : 0;
   var n = precoAtual(p, cor), sim = PRODUTOS.filter(function(q){ return q.id !== p.id && secaoDe(q) === secaoDe(p) && !q.esgotado; });
   if(sim.length < 4) sim = sim.concat(PRODUTOS.filter(function(q){ return q.id !== p.id && !q.esgotado && sim.indexOf(q) === -1 && (q.cat === p.cat || sim.length < 1); }));
   sim = sim.slice(0, 10);
   var simT = sim.every(function(q){ return secaoDe(q) === secaoDe(p); });
+  var opTam = '<div class="pdp-op"><div class="pdp-l">Tamanho: <b class="pdp-lv" data-k="tam">' + esc(tam || "escolha") + '</b></div><div class="pdp-tw">' + chipsHtml("tam", ts, tam) + '</div>' +
+          (p.cat === "lingerie" ? '<a class="medlink" href="#medidas">Ver tabela de medidas</a>' : '') + '</div>';
   return '<article class="card pdpc" data-id="' + p.id + '">' +
     '<div class="pdp-g"><div class="pdp-gt" id="pdpG">' + im.map(function(u, k){ return '<button type="button" class="pdp-i" data-i="' + k + '" aria-label="Ampliar foto ' + (k + 1) + ' de ' + im.length + '"><img src="' + esc(u) + '" alt="' + esc(p.nome) + ' – foto ' + (k + 1) + '"' + (k ? ' loading="lazy"' : '') + '></button>'; }).join("") + '</div>' +
       (im.length > 1 ? '<span class="pdp-gc" id="pdpGc">' + (i0 + 1) + ' / ' + im.length + '</span>' : '') +
@@ -1882,9 +1887,7 @@ function pdpHtml(p){
       '<div class="pp pdp-pr">' + priceHtml(p, cor) + (n !== null ? '<div class="ml-parc">em <b>3x ' + reais(n / 3) + ' sem juros</b> no cartão</div>' : '') + '</div>' +
       '<div class="ml-ent">Entrega em Franca e região <span>· combinada pelo WhatsApp</span></div>' +
       (p.esgotado ? '' :
-        '<div class="pdp-op"><div class="pdp-l">Cor: <b class="pdp-lv" data-k="cor">' + esc(cor || "escolha") + '</b></div>' + chipsHtml("cor", cl, cor, function(v){ return corEsg(p, v); }) + '</div>' +
-        '<div class="pdp-op"><div class="pdp-l">Tamanho: <b class="pdp-lv" data-k="tam">' + esc(tam || (cor || cl.length === 1 ? "escolha" : "escolha a cor primeiro")) + '</b></div><div class="pdp-tw">' + chipsHtml("tam", ts, tam) + '</div>' +
-          (p.cat === "lingerie" ? '<a class="medlink" href="#medidas">Ver tabela de medidas</a>' : '') + '</div>' +
+        (tp ? opTam : "") + '<div class="pdp-op"><div class="pdp-l">Cor: <b class="pdp-lv" data-k="cor">' + esc(cor || "escolha") + '</b></div>' + chipsHtml("cor", cl, cor, function(v){ return corEsg(p, v); }) + (tp ? '<button type="button" class="pdp-vt" hidden>Ver todas as cores</button>' : '') + '</div>' + (tp ? "" : opTam) +
         '<select class="selCor" hidden aria-hidden="true" tabindex="-1">' + (cl.length > 1 ? '<option value=""></option>' : '') + cl.map(function(c){ return '<option' + (c === cor ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join("") + '</select>' +
         '<select class="selTam" hidden aria-hidden="true" tabindex="-1"><option value=""></option>' + ts.map(function(t){ return '<option' + (t === tam ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>') +
       '<div class="pdp-btns"><a class="btn pdp-buy" target="_blank" rel="noopener noreferrer" href="' + waLink(msgFor(p, tam, cor)) + '">' + WA_ICON + '<span class="pdp-bt">' + txtCompra(p.esgotado) + '</span></a>' +
@@ -1914,7 +1917,14 @@ function pdpSync(card){
   card.querySelectorAll('.chs[data-k="tam"] .ch').forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-v") === tam ? "true" : "false"); });
   var lc = card.querySelector('.pdp-lv[data-k="cor"]'), lt = card.querySelector('.pdp-lv[data-k="tam"]');
   if(lc) lc.textContent = cor || "escolha";
-  if(lt) lt.textContent = tam || (cor || !sc || sc.options.length === 1 ? "escolha" : "escolha a cor primeiro");
+  if(lt) lt.textContent = tam || "escolha";
+  if(tamPrim(p)){
+    var fil = card.getAttribute("data-tf") === "1" && tam, vt = card.querySelector(".pdp-vt");
+    card.querySelectorAll('.chs[data-k="cor"] .ch').forEach(function(b){ b.hidden = !!fil && tamsDe(p, b.getAttribute("data-v")).indexOf(tam) === -1; });
+    card.querySelectorAll('.chs[data-k="tam"] .ch').forEach(function(b){ b.classList.toggle("off", !fil && !!cor && tamsDe(p, cor).indexOf(b.getAttribute("data-v")) === -1); });
+    if(vt) vt.hidden = !fil;
+    if(lc && !cor && fil) lc.textContent = "escolha (disponíveis no " + tam + ")";
+  }
   var esg = corEsg(p, cor), bt = card.querySelector(".pdp-buy");
   if(bt){ bt.querySelector(".pdp-bt").innerHTML = txtCompra(p.esgotado || esg); bt.href = waLink(msgFor(p, fixedTam(p) || tam, cor)); }
   var pr = card.querySelector(".pdp-pr"), n = precoAtual(p, cor);
@@ -1956,13 +1966,17 @@ pdpC.addEventListener("click", function(e){
   var card = e.target.closest(".pdpc");
   var other = e.target.closest(".pdp-mais .card");
   if(other){ openPdp(byId(+other.getAttribute("data-id"))); return; }
+  if(card && e.target.closest(".pdp-vt")){ card.removeAttribute("data-tf"); card.querySelector("select.selTam").value = ""; card.querySelector("select.selCor").value = ""; pdpSync(card); return; }
   var ch = e.target.closest(".ch");
   if(ch && card){
     var k = ch.parentNode.getAttribute("data-k"), v = ch.getAttribute("data-v"), p = byId(+card.getAttribute("data-id"));
     if(k === "cor"){
       var sc = card.querySelector("select.selCor"); sc.value = v;
       if(corEsg(p, v)) toast("A cor " + v + " está esgotada. Consulte a previsão pelo WhatsApp.");
-      if(!fixedTam(p)){
+      if(tamPrim(p)){
+        var s1 = card.querySelector("select.selTam"), l1 = tamsDe(p, v);
+        if(l1.indexOf(s1.value) === -1) s1.value = l1.length === 1 ? l1[0] : "";
+      } else if(!fixedTam(p)){
         var st = card.querySelector("select.selTam"), ant = st.value, ls = tamsDe(p, v);
         st.innerHTML = '<option value=""></option>' + ls.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join("");
         st.value = ls.indexOf(ant) !== -1 ? ant : (ls.length === 1 ? ls[0] : "");
@@ -1970,7 +1984,19 @@ pdpC.addEventListener("click", function(e){
       }
       if(p.corImg && p.corImg[v] !== undefined) pdpGo(p.corImg[v], true);
     } else {
-      var st2 = card.querySelector("select.selTam"); st2.value = v;
+      var st2 = card.querySelector("select.selTam");
+      if(tamPrim(p)){
+        var s2 = card.querySelector("select.selCor");
+        if(st2.value === v && card.getAttribute("data-tf") === "1"){ st2.value = ""; card.removeAttribute("data-tf"); }
+        else {
+          st2.value = v; card.setAttribute("data-tf", "1");
+          if(s2.value && tamsDe(p, s2.value).indexOf(v) === -1) s2.value = "";
+          var dis = p.corOpc.filter(function(c){ return tamsDe(p, c).indexOf(v) !== -1; });
+          if(!s2.value && dis.length === 1 && !corEsg(p, dis[0])) s2.value = dis[0];
+          var alvo = s2.value || dis[0];
+          if(p.corImg && p.corImg[alvo] !== undefined) pdpGo(p.corImg[alvo], true);
+        }
+      } else st2.value = v;
     }
     pdpSync(card); return;
   }
