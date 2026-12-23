@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-hVXXb/nnDSf0Eo9F/UMpE7w+8YV/8l57Ocf+JPQcXDo=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sedA7qIWm9eUaYFoU7M5SGoWOUjh46AtJZu88KBv0jA=' 'sha256-6iVISQOLxDYQGX2lRElSm4MpC2bDKRS+NXRmFyYTbIY=' 'sha256-C8AxIZoOiuOCSZXWtBAXWz7fS/BuI1mAAjGpxMze0jg=' https://*.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; connect-src https://*.analytics.google.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2LC7Z88XGG"></script>
 <script>
@@ -964,7 +964,6 @@ var PRODUTOS = [
 
   { id:24, promo:15, cat:"lingerie", novo:true, soTam:"P", ref:"769", nome:"Conjunto Lingerie Tiras e Renda", desc:"Sutiã com aro, renda e tiras, calcinha com tiras nas laterais.", tam:"P", cores:"Branco / Rubi", corOpc:["Branco","Rubi"], corImg:{"Branco":0,"Rubi":1}, preco:"R$ 69,90", imgs:["img/p24-0.webp","img/p24-1.webp"] },
   { id:25, promo:10, cat:"lingerie", novo:true, soTam:"GG", ref:"878", nome:"Sutiã Avulso", desc:"Sutiã avulso com bojo.", tam:"GG", cores:"Branco / Nude", corOpc:["Branco","Nude"], corImg:{"Branco":0,"Nude":1}, preco:"R$ 69,90", imgs:["img/p25-0.webp","img/p25-1.webp"] },
-  { id:26, promo:10, cat:"lingerie", novo:true, soTam:"GG", ref:"591", nome:"Conjunto Lingerie Renda Rubi", desc:"Sutiã com bojo e renda, calcinha em renda com laço.", tam:"GG", cores:"Rubi", preco:"R$ 95,90", imgs:["img/p26-0.webp","img/p26-1.webp"] },
   { id:30, promo:10, cat:"lingerie", novo:true, ref:"946", nome:"Conjunto Lingerie Renda com Tiras", desc:"Top de renda com tiras e calcinha de renda com argolas.", tam:"P / M / G / GG", cores:"Bronze / Branco", corOpc:["Bronze", "Branco"], corImg:{"Bronze": 0, "Branco": 3}, corTam:{"Bronze": ["P"], "Branco": ["M"]}, preco:"R$ 99,90", ids:[30, 31], imgs:["img/p30-0.webp","img/p30-1.webp","img/p30-2.webp","img/p30-3.webp"] },
 
   { id:32, promo:20, cat:"lingerie", novo:true, soTam:"P", ref:"717", nome:"Conjunto Lingerie Preto com Luvas", desc:"Sutiã com bojo e renda, duas calcinhas e luvas combinando.", tam:"P", cores:"Preto / Vermelho (esgotada)", corOpc:["Preto","Vermelho"], corEsg:["Vermelho"], corImg:{"Preto":0,"Vermelho":1}, preco:"R$ 99,90", imgs:["img/p32-0.webp","img/p32-1.webp","img/p32-2.webp"] },
@@ -1087,7 +1086,7 @@ function byId(id){
 }
 var curQ = "", rawQ = "";
 /* listas por link (ex.: usemoniquestore.com.br/#vermelhos) */
-var LISTAS = {vermelhos:{nome:"conjuntos vermelhos", ids:[45,16,26,4,24], cor:"Rubi"}}, curLista = null;
+var LISTAS = {vermelhos:{nome:"conjuntos vermelhos", ids:[45,16,4,24], cor:"Rubi"}}, curLista = null;
 function norm(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function casa(p){
   if(!curQ) return true;
@@ -1525,7 +1524,7 @@ function roletaCupons(){
     + '<path d="M0 246c60-10 110 8 160-2s100-18 140-10" fill="none" stroke="url(#gG)" stroke-width="3.5" stroke-linecap="round"/></svg>';
   if(BF_ON && pc) S.push({k: "bf", img: 1, sub: "Beleza, conforto e bem-estar com <i>até " + pc + "% de desconto!</i>", cta: "Garanta já o seu", act: "catalogo"});
   else if(NATAL_ON) S.push({k: "natal", art: ART.gift, t1: "Feliz", t2: "Natal", sub: "Presentes cheios de carinho. <i>Gire a roleta e ganhe um presente!</i>", cta: "Girar a roleta", act: "roleta"});
-  else if(hoje() >= PROMO_NATAL.de && hoje() <= PROMO_NATAL.ate) S.push({k: "nat2", art: '<div class="dz-ph">' + ["img/p26-0-s.webp","img/p40-0-s.webp","img/p44-1-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '<span class="dz-seal" aria-hidden="true"><b>10%</b><small>off</small></span></div>', t1: "Leve 2,", t2: "ganhe 10%", sub: "Em todas as peças, até 24/12. <i>O desconto já entra na sacola.</i>", cta: "Aproveitar", act: "catalogo"});
+  else if(hoje() >= PROMO_NATAL.de && hoje() <= PROMO_NATAL.ate) S.push({k: "nat2", art: '<div class="dz-ph">' + ["img/p45-0-s.webp","img/p40-0-s.webp","img/p44-1-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '<span class="dz-seal" aria-hidden="true"><b>10%</b><small>off</small></span></div>', t1: "Leve 2,", t2: "ganhe 10%", sub: "Em todas as peças, até 24/12. <i>O desconto já entra na sacola.</i>", cta: "Aproveitar", act: "catalogo"});
   else if(hoje() >= PROMO_KIT.de && hoje() <= PROMO_KIT.ate) S.push({k: "kit", art: '<div class="dz-ph">' + ["img/p38-0-s.webp","img/p39-4-s.webp","img/p38-2-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '<span class="dz-seal" aria-hidden="true"><b>R$ 50</b><small>o kit</small></span></div>', t1: "Calcinha", t2: "da sorte", sub: "Fio dental 4 por R$ 50 e fio duplo 3 por R$ 50. <i>Até 31/12.</i>", cta: "Montar kit", act: "catalogo"});
   else if(hoje() >= "2026-12-01" && hoje() <= "2026-12-31") S.push({k: "dez", art: '<div class="dz-ph">' + ["img/p40-0-s.webp","img/p44-0-s.webp","img/p46-1-s.webp"].map(function(u, i){ return '<img class="dz' + i + '" src="' + u + '" alt="">'; }).join("") + '</div>', t1: "Mimos de", t2: "dezembro", sub: "Lingerie, pijamas e camisolas para presentear quem você ama. <i>Ou você mesma.</i>", cta: "Ver peças", act: "catalogo"});
   else S.push({k: "novo", art: ART.gift, t1: "Novidades", sub: "Confira as peças que acabaram de chegar.", cta: "Ver novidades", act: "catalogo"});
